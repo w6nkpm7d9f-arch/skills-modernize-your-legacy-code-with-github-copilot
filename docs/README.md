@@ -4,6 +4,25 @@ This directory documents the COBOL account-management example in
 [`src/cobol/`](../src/cobol/). The program provides a menu for viewing and
 updating a single student account balance.
 
+## Node.js application
+
+The migrated application is in [`src/accounting/`](../src/accounting/) and
+combines the menu, account operations, and in-memory balance storage in
+`index.js`. It requires Node.js 18 or newer and uses only Node.js built-in
+modules; install the package prerequisites and start it from the application
+directory:
+
+```sh
+cd src/accounting
+npm install
+npm start
+```
+
+The Node.js version retains the four menu options, starts each run with a
+`1000.00` balance, and does not persist balances between runs. It accepts
+amounts with up to six whole-number digits and two decimal places. A credit
+that would exceed the balance field's maximum is rejected to avoid overflow.
+
 ## COBOL files
 
 ### `main.cob` — `MainProgram`
